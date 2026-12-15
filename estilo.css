@@ -1,0 +1,388 @@
+/* Oitava Arte — folha de estilo única. Sem dependência externa. */
+
+:root {
+  --fundo: #060606;
+  --texto: #fffffb;
+  --cinza: #9a9a98;
+  --cinza2: #6c6c6a;
+  --linha: #1e1e1e;
+  --linha2: #2a2a2a;
+  --largura: 760px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap { max-width: var(--largura); margin: 0 auto; padding: 0 24px; }
+
+a { color: var(--texto); text-decoration: none; border-bottom: 1px solid var(--linha2); }
+a:hover { border-bottom-color: var(--cinza); }
+
+/* ---------- topo ---------- */
+
+header.topo {
+  border-bottom: 1px solid var(--linha);
+  padding: 28px 0;
+}
+
+.topo .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.marca { display: flex; align-items: center; gap: 14px; }
+
+.marca svg { width: 30px; height: 30px; display: block; }
+
+.marca span {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+nav.menu { display: flex; gap: 22px; font-size: 14px; }
+
+nav.menu a { border: 0; color: var(--cinza); }
+nav.menu a:hover { color: var(--texto); }
+nav.menu a[aria-current="page"] { color: var(--texto); }
+
+/* ---------- tipografia ---------- */
+
+h1 {
+  font-size: clamp(34px, 6vw, 54px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 24px;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: clamp(22px, 3.4vw, 28px);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  margin: 56px 0 18px;
+  font-weight: 700;
+}
+
+h3 { font-size: 18px; margin: 32px 0 10px; font-weight: 700; }
+
+p { margin: 0 0 18px; }
+
+.lead { font-size: clamp(19px, 2.4vw, 22px); color: var(--texto); }
+.dim { color: var(--cinza); }
+.small { font-size: 14px; line-height: 1.6; }
+
+/* ---------- blocos ---------- */
+
+section { padding: 8px 0; }
+
+.hero { padding: 88px 0 64px; border-bottom: 1px solid var(--linha); }
+
+.hero .selo {
+  display: inline-block;
+  font-size: 12px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--cinza);
+  border: 1px solid var(--linha2);
+  padding: 6px 12px;
+  margin-bottom: 28px;
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1px;
+  background: var(--linha);
+  border: 1px solid var(--linha);
+  margin: 32px 0;
+}
+
+.grade > div { background: var(--fundo); padding: 24px 22px; }
+
+.grade .num {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.grade .rot { font-size: 14px; color: var(--cinza); line-height: 1.5; }
+
+.fonte {
+  font-size: 13px;
+  color: var(--cinza2);
+  border-left: 2px solid var(--linha2);
+  padding-left: 14px;
+  margin: 22px 0 0;
+}
+
+/* ---------- lista de critérios ---------- */
+
+.pesos { list-style: none; padding: 0; margin: 24px 0; }
+
+.pesos li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--linha);
+}
+
+.pesos li span:last-child {
+  font-variant-numeric: tabular-nums;
+  color: var(--cinza);
+  flex: 0 0 auto;
+}
+
+/* ---------- caixa de destaque ---------- */
+
+.destaque {
+  border: 1px solid var(--linha2);
+  padding: 26px 24px;
+  margin: 34px 0;
+}
+
+.destaque p:last-child { margin-bottom: 0; }
+
+/* ---------- tabela ---------- */
+
+table { width: 100%; border-collapse: collapse; margin: 26px 0; font-size: 15px; }
+
+th, td { text-align: left; padding: 13px 10px; border-bottom: 1px solid var(--linha); vertical-align: top; }
+
+th { color: var(--cinza); font-weight: 600; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+
+td:first-child, th:first-child { padding-left: 0; }
+
+/* ---------- chamada para ação ---------- */
+
+.cta {
+  border-top: 1px solid var(--linha);
+  margin-top: 64px;
+  padding: 56px 0 72px;
+}
+
+.botao {
+  display: inline-block;
+  border: 1px solid var(--texto);
+  padding: 14px 26px;
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.botao:hover { background: var(--texto); color: var(--fundo); border-bottom-color: var(--texto); }
+
+/* ---------- rodapé ---------- */
+
+footer {
+  border-top: 1px solid var(--linha);
+  padding: 34px 0 48px;
+  font-size: 13px;
+  color: var(--cinza2);
+}
+
+footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 26px; justify-content: space-between; }
+
+footer a { color: var(--cinza); border-bottom-color: transparent; }
+footer a:hover { color: var(--texto); }
+
+/* ---------- utilidades ---------- */
+
+ul.limpa { padding-left: 20px; }
+ul.limpa li { margin-bottom: 10px; }
+
+hr { border: 0; border-top: 1px solid var(--linha); margin: 48px 0; }
+
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .hero { padding: 56px 0 44px; }
+  nav.menu { gap: 16px; font-size: 13px; }
+  .marca span { font-size: 13px; letter-spacing: .12em; }
+}
+
+/* ---------- faixa da semana (home) ---------- */
+
+.faixa-semana {
+  border: 1px solid var(--linha2);
+  padding: 28px 24px;
+  margin: 12px 0 8px;
+}
+
+.faixa-semana .etiqueta,
+.carimbo span,
+.duas-notas .etiqueta {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--cinza);
+  margin-bottom: 12px;
+}
+
+.faixa-semana .grande {
+  font-size: clamp(20px, 2.8vw, 26px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0 0 12px;
+}
+
+/* ---------- carimbo de edição ---------- */
+
+.carimbo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  border-top: 1px solid var(--linha);
+  border-bottom: 1px solid var(--linha);
+  padding: 16px 0;
+  margin: 8px 0 34px;
+}
+
+.carimbo span {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  letter-spacing: .12em;
+}
+
+/* ---------- topo da ficha ---------- */
+
+.obra-topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.obra-topo h2 {
+  margin: 0 0 6px;
+  font-size: clamp(26px, 4vw, 36px);
+}
+
+.obra-artista {
+  font-size: 18px;
+  color: var(--cinza);
+  margin: 0 0 6px;
+}
+
+.nota-final {
+  border: 1px solid var(--linha2);
+  padding: 16px 22px;
+  text-align: center;
+  min-width: 130px;
+  flex: 0 0 auto;
+}
+
+.nota-final .valor {
+  display: block;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.nota-final .rot {
+  display: block;
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--cinza);
+  margin-top: 4px;
+}
+
+/* ---------- tabela de notas ---------- */
+
+table.notas td.n, table.notas th:nth-child(3), table.notas th:nth-child(4) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+table.notas tfoot td {
+  border-bottom: 0;
+  border-top: 1px solid var(--linha2);
+  padding-top: 14px;
+}
+
+/* ---------- duas notas ---------- */
+
+.duas-notas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--linha);
+  border: 1px solid var(--linha);
+  margin: 18px 0;
+}
+
+.duas-notas > div {
+  background: var(--fundo);
+  padding: 22px 20px;
+}
+
+.duas-notas .valor-medio {
+  display: block;
+  font-size: 28px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 6px;
+}
+
+/* ---------- júri ---------- */
+
+.juri {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1px;
+  background: var(--linha);
+  border: 1px solid var(--linha);
+  margin: 24px 0;
+}
+
+.juri-item { background: var(--fundo); padding: 22px 20px; }
+
+.juri-item .cargo {
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--cinza);
+}
+
+.juri-item .nome {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 8px 0 8px;
+}
+
+/* ---------- destaque em linha ---------- */
+
+.destaque-linha {
+  border-left: 2px solid var(--cinza);
+  padding-left: 16px;
+  margin-top: 22px;
+  font-size: 17px;
+}
+
+@media (max-width: 600px) {
+  .duas-notas { grid-template-columns: 1fr; }
+  .nota-final { width: 100%; }
+}
